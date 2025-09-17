@@ -1,0 +1,1 @@
+recursive-include linux_voice_assistant/_libs *.so *.dylib

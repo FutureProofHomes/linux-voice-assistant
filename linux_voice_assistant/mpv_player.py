@@ -4,6 +4,12 @@ import logging
 from collections.abc import Callable
 from threading import Lock
 from typing import List, Optional, Union
+import os
+
+from .util import is_arm, is_macos
+
+if is_macos() and is_arm():
+    os.environ["DYLD_FALLBACK_LIBRARY_PATH"] = "/opt/homebrew/lib"
 
 from mpv import MPV
 

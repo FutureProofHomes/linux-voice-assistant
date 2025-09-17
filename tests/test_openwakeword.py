@@ -1,23 +1,15 @@
 """Tests for openWakeWord."""
-
 import wave
 from pathlib import Path
 
 from linux_voice_assistant.openwakeword import OpenWakeWordFeatures, OpenWakeWord
-from linux_voice_assistant.util import is_arm
+from linux_voice_assistant._libs import tflite_lib_path
 
 _TESTS_DIR = Path(__file__).parent
 _REPO_DIR = _TESTS_DIR.parent
 _OWW_DIR = _REPO_DIR / "wakewords" / "openWakeWord"
 
-if is_arm():
-    _LIB_DIR = _REPO_DIR / "lib" / "linux_arm64"
-else:
-    _LIB_DIR = _REPO_DIR / "lib" / "linux_amd64"
-
-
-libtensorflowlite_c_path = _LIB_DIR / "libtensorflowlite_c.so"
-
+libtensorflowlite_c_path = tflite_lib_path()
 
 def test_features() -> None:
     features = OpenWakeWordFeatures(
